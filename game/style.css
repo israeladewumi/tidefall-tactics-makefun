@@ -1,0 +1,29 @@
+/* Tidefall Tactics page shell: warm dusk backdrop, centred 1280x720 board. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #2b1d33 0%, #4a2438 45%, #7a3b3a 78%, #a85f3c 100%);
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #ffe9c4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#stage-wrap { position: relative; width: min(100vw, 1280px); }
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(10, 4, 18, 0.65), 0 0 0 3px rgba(255, 190, 110, 0.35);
+  outline: none;
+  cursor: pointer;
+  background: #173f4a;
+}
+#game-canvas:focus-visible { box-shadow: 0 24px 70px rgba(10,4,18,.65), 0 0 0 4px #ffd27a; }
+#fallback-note {
+  position: absolute; inset: auto 12px 8px 12px; margin: 0;
+  font-size: 13px; text-align: center; color: rgba(255, 233, 196, 0.0);
+  pointer-events: none;
+}
