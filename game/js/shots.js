@@ -117,15 +117,20 @@ export function stageTwo() {
  state.outcome = null;
  state.wave = 6;
  state.round = 14;
- state.tide = 2;
+ state.tide = 1;
  const tidecaller = state.units.find((u) => u.classId === 'tidecaller');
+ const shellguard = state.units.find((u) => u.classId === 'shellguard');
  const netter = state.units.find((u) => u.classId === 'netter');
  tidecaller.alive = true;
  tidecaller.hp = 14;
+ shellguard.alive = true;
+ shellguard.hp = 24;
  netter.alive = true;
  netter.hp = 18;
- clearTile(state, 5, 4, tidecaller.id);
- tidecaller.x = 5; tidecaller.y = 4;
+ clearTile(state, 4, 5, tidecaller.id);
+ tidecaller.x = 4; tidecaller.y = 5;
+ clearTile(state, 5, 4, shellguard.id);
+ shellguard.x = 5; shellguard.y = 4;
  clearTile(state, 3, 5, netter.id);
  netter.x = 3; netter.y = 5;
  const foe = aliveCourt(state)[0] || state.units.find((u) => u.side === 'court');
@@ -137,12 +142,12 @@ export function stageTwo() {
  foe.status.marked = 2;
  if (state.score < 1500000) state.score = 1965000;
  state.lastScoreMath = 'flood kill by push: +40,000 (wave 6 bonus +180,000)';
- const preview = previewAttack(state, tidecaller, foe, {});
+ const preview = previewAttack(state, shellguard, foe, {});
  logLine(state, 'Wave 6 comes over the water! The lantern still burns.', 'boss');
  logLine(state, 'Bram cast-net roots ' + foe.name + ': a sitting target in the flood.', 'info');
- logLine(state, 'Sef harpoon MISSES ' + foe.name + ': tide spray ' + Math.max(preview.spray, 5) + '% blurred the shot.', 'miss');
+ logLine(state, 'Tomas holds the cliff top: high ground +3 range, spray ' + preview.spray + '%.', 'hit');
  logLine(state, 'Iona surge-push drowns a grown eel: flood kill +40,000.', 'flood');
- setCurrentUnit(state, tidecaller);
+ setCurrentUnit(state, shellguard);
  return { campaign, state, previewTargetId: foe.id, screen: 'battle' };
 }
 
